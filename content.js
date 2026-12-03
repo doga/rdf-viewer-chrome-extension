@@ -28,23 +28,242 @@ async function showRdf(rdf) {
   // console.debug(`response`, response);
   if (!ok(response))return;
 
+  const
+  /**
+   * The localisation languages available for the HTML template. The first is the default.
+   */
+  l10nLangs = ['en', 'fr', 'de', 'tr'],
+
+  /** 
+   * Localised template strings.
+   * @type {Object.<string, Object.<string, string>>}
+   * @see {@link https://www.emse.fr/~zimmermann/W3C/glossaire.html | Glossaire français-anglais pour les concepts de RDF 1.1} 
+   **/
+  l10n = {
+    datasetTitle: {
+      en: 'Dataset',
+      fr: 'Jeu de données',
+      de: 'Datensatz',
+      tr: 'Veri kümesi',
+    },
+    prefixes: {
+      en: 'Prefixes',
+      fr: 'Préfixes',
+      de: 'Präfixe',
+      tr: 'Ön ekler',
+    },
+    prefix: {
+      en: 'Prefix',
+      fr: 'Préfixe',
+      de: 'Präfix',
+      tr: 'Ön ek',
+    },
+    namespaceIri: {
+      en: 'Namespace IRI',
+      fr: "IRI d'espace de noms",
+      de: 'IRI des Namespaces',
+      tr: "Ad alanının IRI'si",
+    },
+    statements: {
+      en: 'Statements',
+      fr: 'Affirmations',
+      de: 'Erklärungen',
+      tr: "Açıklamalar",
+    },
+
+
+    preferredPrefix: {
+      en: 'Preferred prefix',
+      fr: 'Préfixe préférée',
+      de: 'Bevorzugtes Präfix',
+      tr: 'Tercih edilen ön ek',
+    },
+    preferredNamespace: {
+      en: 'Preferred namespace',
+      fr: 'Espace de nom préféré',
+      de: 'Bevorzugtes Namespace',
+      tr: 'Tercih edilen ad alanı',
+    },
+    declaredPrefixes: {
+      en: 'Prefixes',
+      fr: 'Préfixes',
+      de: 'Präfixe',
+      tr: 'Ön ekler',
+    },
+
+    classes: {
+      en: 'Classes',
+      fr: 'Classes',
+      de: 'Klassen',
+      tr: 'Sınıflar',
+    },
+    classNameIri: {
+      en: 'Class name / IRI',
+      fr: 'Nom de classe / IRI',
+      de: 'Klassenname / IRI',
+      tr: 'Sınıf ismi / IRI',
+    },
+    description: {
+      en: 'Description',
+      fr: 'Description',
+      de: 'Beschreibung',
+      tr: 'Açıklama',
+    },
+    objectProperties: {
+      en: 'Object properties',
+      fr: 'Propriétés - objets',
+      de: 'Objekt-Eigenschaften',
+      tr: 'Obje yüklemleri',
+    },
+    objectPropertyIri: {
+      en: 'Object property / IRI',
+      fr: 'Propriété - objet / IRI',
+      de: 'Objekt-Eigenschaft / IRI',
+      tr: 'Obje yüklemi / IRI',
+    },
+    datatypeProperties: {
+      en: 'Datatype properties',
+      fr: 'Propriétés - types de données',
+      de: 'Datenart-Eigenschaften',
+      tr: 'Veri türü yüklemleri',
+    },
+    datatypePropertyIri: {
+      en: 'Datatype property / IRI',
+      fr: 'Propriété - type de données / IRI',
+      de: 'Datenart-Eigenschaft / IRI',
+      tr: 'Veri türü yüklemi / IRI',
+    },
+    datatypes: {
+      en: 'Datatypes',
+      fr: 'Types de données',
+      de: 'Datenarte',
+      tr: 'Veri türleri',
+    },
+    datatypeIri: {
+      en: 'Datatype / IRI',
+      fr: 'Type de données / IRI',
+      de: 'Datenart / IRI',
+      tr: 'Veri türü / IRI',
+    },
+
+
+    predicates: {
+      en: 'Predicates / Properties',
+      fr: 'Prédicats / Propriétés',
+      de: 'Eigenschaften / Relationen',
+      tr: 'Yüklemler / Özellikler',
+    },
+    predicateIri: {
+      en: 'Predicate / IRI',
+      fr: 'Prédicat / IRI',
+      de: 'Eigenschaft / IRI',
+      tr: 'Yüklem / IRI',
+    },
+
+    domain: {
+      en: 'Domain (subject type)',
+      fr: 'Domaine (type du sujet)',
+      de: 'Domäne (Typus des Subjekts)',
+      tr: 'Etki alanı (özne tipi)',
+    },
+
+    range: {
+      en: 'Range (object type)',
+      fr: "Portée (type de l'objet)",
+      de: 'Bereich (Typus des Objekts)',
+      tr: 'Aralık (nesne tipi)',
+    },
+
+    qworumApiDescriptionTitle: {
+      en: 'Qworum API description',
+      fr: "Description d'API Qworum",
+      de: 'Qworum-API Beschreibung',
+      tr: 'Qworum API izahı',
+    },
+
+    interfaces: {
+      en: 'Interfaces',
+      fr: 'Interfaces',
+      de: 'Schnittstellen',
+      tr: 'Arayüzler',
+    },
+
+    faults: {
+      en: 'Faults',
+      fr: 'Fautes',
+      de: 'Fehler',
+      tr: 'Hatalar',
+    },
+
+    faultIri: {
+      en: 'Fault / IRI',
+      fr: 'Faute / IRI',
+      de: 'Fehler / IRI',
+      tr: 'Hata / IRI',
+    },
+
+    rolesets: {
+      en: 'Rolesets',
+      fr: 'Jeux de rôles',
+      de: 'Rollensätze',
+      tr: 'Rol kümeleri',
+    },
+
+    rolesetIri: {
+      en: 'Roleset / IRI',
+      fr: 'Jeu de rôles / IRI',
+      de: 'Rollensatz / IRI',
+      tr: 'Rol kümesi / IRI',
+    },
+
+
+    viewRaw: {
+      en: 'View raw',
+      fr: "Voir l'original",
+      de: 'Ursprungliches Dokument sehen',
+      tr: 'Orijinal belgeyi görüntüle',
+    },
+    viewHtml: {
+      en: 'View as HTML document',
+      fr: 'Voir le HTML dérivé',
+      de: 'Abgeleitetes HTML sehen',
+      tr: "Türetilmiş HTML'yi görüntüle",
+    },
+    // mermaidLibraryUrl: {
+    //   en: chrome.runtime.getURL('assets/html-templates/api-description/mermaid/12/mermaid.esm.min.mjs')
+    // },
+  },
+  userLang  = navigator.language.split('-')[0].toLowerCase(),
+  userLangs = navigator.languages.map(l => l.split('-')[0].toLowerCase()),
+  // selectedLang = 'de';
+  // selectedLang = 'fr';
+  // selectedLang = `tr`;
+  selectedLang = l10nLang( l10nLangs);
+
+  // l10n.mermaidLibraryUrl.fr = l10n.mermaidLibraryUrl.en;
+  // l10n.mermaidLibraryUrl.de = l10n.mermaidLibraryUrl.en;
+  // l10n.mermaidLibraryUrl.tr = l10n.mermaidLibraryUrl.en;
+
   switch (response.body.documentType) {
+    case 'API description':
+      await showApiDescription(response.body, l10n, selectedLang);
+      break;
     case 'ontology':
       switch (response.body.ontologyType) {
         case 'owl':
           // console.debug(`rendering owl`);
-          showOwlOntology(response.body);
+          await showOwlOntology(response.body, l10n, selectedLang);
           break;
         case 'rdfs':
           // console.debug(`rendering rdfs`);
-          showRdfsOntology(response.body);
+          await showRdfsOntology(response.body, l10n, selectedLang);
           break;
         default:
             break;
       }
       break;
     case 'dataset':
-      showNonOntologyDataset(response.body);
+      await showNonOntologyDataset(response.body, l10n, selectedLang);
       break;
     default:
       break;
@@ -58,26 +277,212 @@ async function showRdf(rdf) {
 
 /**
  * 
- * @param {{documentType: string, prefixes: Object.<string, string>, statements: Object[]}} viewModel
+ * @param {string} text
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
+ * @returns {string}
  */
-function showNonOntologyDataset(viewModel) {
+function localise(text, translations, selectedLang) {
+  let res = text;
+  for (const [term, termTranslations] of Object.entries(translations)) {
+    res = res.replaceAll(`:${term}`, termTranslations[selectedLang] ?? '⁉️')
+  }
+  return res;
+}
+
+/**
+ * 
+ * @param {{documentType: string, prefixes: Object.<string, string>, interfaces: Object[], classes: Object[], faults: Object[], rolesets: Object[]}} viewModel
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
+ */
+async function showApiDescription(viewModel, translations, selectedLang) {
+  await loadTemplate('api-description', translations, selectedLang);
+  const
+  ui = {
+    interfaces: {
+      badge: document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
+      pre  : document.querySelector('.rdf-viewer section:nth-child(2) pre'),
+    },
+    classes: {
+      badge: document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
+      pre  : document.querySelector('.rdf-viewer section:nth-child(3) pre'),
+    },
+    faults: {
+      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
+    },
+    rolesets: {
+      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
+    },
+  };
+  ui.interfaces.badge.innerText = Object.entries(viewModel.interfaces).length;
+  ui.classes.badge.innerText    = Object.entries(viewModel.classes).length;
+  ui.faults.badge.innerText     = Object.entries(viewModel.faults).length;
+  ui.rolesets.badge.innerText   = Object.entries(viewModel.rolesets).length;
+
+  // BUG injection risk
+  let view = '';
+  for (const c of viewModel.classes) {
+    view += viewUnit(c, true, selectedLang);
+  }
+  ui.classes.pre.innerHTML = view;
+
+  view = '';
+  for (const c of viewModel.interfaces) {
+    view += viewUnit(c, false, selectedLang);
+  }
+  ui.interfaces.pre.innerHTML = view;
+}
+
+/**
+ * 
+ * @param {Object} c 
+ * @param {boolean} isClass 
+ * @returns {string}
+ */
+function viewUnit(c, isClass, selectedLang) {
+  const
+  id         = new URL(c.id),
+  isIdInPage = id.href.startsWith(`${document.location.origin}${document.location.pathname}#`);
+  hash       = id.hash.substring(1);
+
+  let view = '';
+  if (c.label) {
+    view += `<a ${isIdInPage ? 'id="'+hash+'"' : ''} href="${new URL(c.id)}" target="_blank"><strong>${isClass ? 'class' : 'interface'}</strong> ${c.label[selectedLang] ?? c.label[''] ?? ''}</a>`;
+  } else {
+    view += `<a ${isIdInPage ? 'id="'+hash+'"' : ''} href="${new URL(c.id)}" target="_blank"><strong>${isClass ? 'class' : 'interface'}</strong> <code>${c.id}</code></a>`;
+  }
+  if (isClass) {
+    if (c.implements) {
+      view += ` implements ${''}\n`;
+    } else view += `\n`;
+    view += `  version = '${c.version}'\n  basePaths = [${c.basePath.map(p => `"${p.replaceAll(':version', c.version)}"`).join(', ')}]\n`;
+  } else {
+    if (c.extends) {
+      view += ` extends ${''}\n`;
+    } else view += `\n`;
+  }
+
+  const properties = c.properties ?? [];
+  if (properties.length > 0) {
+    view += `  <strong>properties</strong>\n`;
+    for (const p of properties) {
+      view += `    ${p.name}`;
+      if (p.type) {
+        view += `: <a href="${new URL(p.type)}" target="_blank">Class</a>\n`;
+      } else if (p.schema) {
+        view += `: <a href="${new URL(p.schema)}" target="_blank">JSON Schema</a>\n`;
+      } else if (p.shape) {
+        view += `: <a href="${new URL(p.shape)}" target="_blank">SHACL shape</a>\n`;
+      }
+    }
+    view += `\n`;
+  }
+
+  const methods = c.methods ?? [];
+  if (methods.length > 0) {
+    view += `  <strong>methods</strong>\n`;
+    for (const m of methods) {
+      view += `  ${m.label[selectedLang] ?? m.label[''] ?? '⍁⍁⍁'}\n    path = ${m.path}\n`;
+      const params = m.parameters ?? [];
+      if (params.length > 0) {
+        view += `    parameters\n`;
+        for (const param of params) {
+          view += `      ${param.name}`;
+          if (param.type) {
+            view += `: <a href="${new URL(param.type)}" target="_blank">Class</a>\n`;
+          } else if (param.schema) {
+            view += `: <a href="${new URL(param.schema)}" target="_blank">JSON Schema</a>\n`;
+          } else if (param.shape) {
+            view += `: <a href="${new URL(param.shape)}" target="_blank">SHACL shape</a>\n`;
+          }
+        }
+      }
+      if (m.returns) {
+        view += `    returns `;
+        if (m.returns.schema) {
+          view += `<a href="${new URL(m.returns.schema)}" target="_blank">JSON Schema</a>\n`;
+        } else if (m.returns.shape) {
+          view += `<a href="${new URL(m.returns.shape)}" target="_blank">SHACL shape</a>\n`;
+        }
+      }
+      const faults = m.raises ?? [];
+      if (faults.length > 0) {
+        view += `    raises\n`;
+        for (const f of faults) {
+          view += `      <a href="${f}" target="_blank">${f}</a>\n`; // BUG injection risk
+        }
+      }
+    }
+    view += `\n`;
+  }
+  
+  view += `\n`;
+  // classView += `}`;
+
+  return view;
+}
+
+
+/**
+ * 
+ * @param {string} templateName
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
+ */
+async function loadTemplate(templateName, translations, selectedLang) {
+  // style
+  const
+  style    = await (await fetch(chrome.runtime.getURL('assets/html-templates/style.css'))).text(),
+  styleTag = document.createElement('style');
+  
+  styleTag.textContent = style; document.head.appendChild(styleTag);
+
+  // body
+  const body = localise(
+    await (await fetch(chrome.runtime.getURL(`assets/html-templates/${templateName}/body.html`))).text(),
+    translations, selectedLang
+  );
+  document.body.classList.add('rdf-viewer');
+  document.body.innerHTML = body;
+
+  // view-mode toggler
+  let showingRaw = false;
+  document.getElementById('toggleRawBtn').addEventListener('click', () => {
+    showingRaw = !showingRaw;
+    if (showingRaw) {
+      document.body.innerHTML = `<pre style="white-space: pre-wrap; word-break: break-all; padding: 20px; font-family: monospace;">${rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre><button class="toggle-raw-btn" id="toggleRawBtn">${translations.viewHtml[selectedLang]}</button>`;
+      document.getElementById('toggleRawBtn').addEventListener('click', () => location.reload());
+    }
+  });
+}
+
+/**
+ * 
+ * @param {{documentType: string, prefixes: Object.<string, string>, statements: Object[]}} viewModel
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
+ */
+async function showNonOntologyDataset(viewModel, translations, selectedLang) {
   // console.debug(`non-ontology dataset`);
-  emptyNonOntologyDatasetPage();
+  await loadTemplate('dataset', translations, selectedLang);
   const 
   foaf   = 'http://xmlns.com/foaf/0.1/',
   schema = 'https://schema.org/',
   rdfs   = 'http://www.w3.org/2000/01/rdf-schema#',
   qrmm   = 'https://vocab.qworum.net/qrmm.ttl#',
   ui     = {
-    // title      : document.querySelector('.dataset-header > h1'),
-    // description: document.querySelector('.dataset-header > p'),
+    // title      : document.querySelector('.rdf-viewer header > h1'),
+    // description: document.querySelector('.rdf-viewer header > p'),
     prefixes: {
-      badge    : document.querySelector('.dataset-section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.dataset-section:nth-child(2) .prefix-table'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
     },
     statements: {
-      badge    : document.querySelector('.dataset-section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.dataset-section:nth-child(3) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
     },
   };
   // ui.title.innerText                    = viewModel.title ?? 'An RDF Ontology';
@@ -188,322 +593,42 @@ function l10nLang(l10nLangs) {
   return selectedLang;
 }
 
-
-
-function emptyNonOntologyDatasetPage() {
-  // console.debug(`page init`);
-  const styleTag = document.createElement('style');
-  styleTag.textContent = `
-    hide {display: none;}
-    body.dataset-body {
-      --bg: #f8fafc;
-      --text: #0f172a;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --border-soft: #f1f5f9;
-      --heading: #1e293b;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-deep: #0369a1;
-      --accent-bg: #f0f9ff;
-      --accent-border: #bae6fd;
-      --th-bg: #f1f5f9;
-      --th-text: #475569;
-      --badge-bg: #e0f2fe;
-      --green-bg: #dcfce7;
-      --green-text: #15803d;
-      --btn-bg: #0f172a;
-      --btn-bg-hover: #334155;
-      --btn-text: #fff;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-      --btn-shadow: 0 4px 12px rgba(0,0,0,0.15);
-
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 40px 20px;
-      line-height: 1.6;
-    }
-
-    /* Dark mode */
-    @media (prefers-color-scheme: dark) {
-      body.dataset-body {
-        --bg: #0b1120;
-        --text: #e2e8f0;
-        --surface: #111a2e;
-        --border: #1e293b;
-        --border-soft: #1e293b;
-        --heading: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
-        --accent-deep: #7dd3fc;
-        --accent-bg: #0c2340;
-        --accent-border: #0c4a6e;
-        --th-bg: #1e293b;
-        --th-text: #cbd5e1;
-        --badge-bg: #082f49;
-        --green-bg: #052e16;
-        --green-text: #86efac;
-        --btn-bg: #e2e8f0;
-        --btn-bg-hover: #cbd5e1;
-        --btn-text: #0f172a;
-        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
-        --btn-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      }
-    }
-    .dataset-container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .dataset-header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .dataset-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      color: var(--accent);
-    }
-    .dataset-header p {
-      margin: 0 0 12px 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .dataset-section {
-      margin-bottom: 32px;
-    }
-    .dataset-section h2 {
-      font-size: 20px;
-      color: var(--heading);
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-    .prefix-table, .entity-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-    .prefix-table th, .prefix-table td,
-    .entity-table th, .entity-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .prefix-table th, .entity-table th {
-      background-color: var(--th-bg);
-      color: var(--th-text);
-      font-weight: 600;
-    }
-    .entity-iri {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      color: var(--accent-deep);
-      font-size: 13px;
-    }
-    .triple-term {
-      &::before {
-        content: '<< ';
-      };
-      &::after {
-        content: ' >>'
-      };
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 9999px;
-      background-color: var(--badge-bg);
-      color: var(--accent-deep);
-      margin-left: 8px;
-    }
-    .toggle-raw-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      box-shadow: var(--btn-shadow);
-    }
-    .toggle-raw-btn:hover {
-      background: var(--btn-bg-hover);
-    }  
-  `;
-
-  document.head.appendChild(styleTag);
-
-  const
-  /**
-   * The localisation languages available for the HTML template. The first is the default.
-   */
-  l10nLangs = ['en', 'fr', 'de', 'tr'],
-
-  /** 
-   * Localised template strings.
-   * @see {@link https://www.emse.fr/~zimmermann/W3C/glossaire.html | Glossaire français-anglais pour les concepts de RDF 1.1} 
-   **/
-  l10n = {
-    title: {
-      en: 'Dataset',
-      fr: 'Jeu de données',
-      de: 'Datensatz',
-      tr: 'Veri kümesi',
-    },
-    prefixes: {
-      en: 'Prefixes',
-      fr: 'Préfixes',
-      de: 'Präfixe',
-      tr: 'Ön ekler',
-    },
-    prefix: {
-      en: 'Prefix',
-      fr: 'Préfixe',
-      de: 'Präfix',
-      tr: 'Ön ek',
-    },
-    namespaceIri: {
-      en: 'Namespace IRI',
-      fr: "IRI d'espace de noms",
-      de: 'IRI des Namespaces',
-      tr: "Ad alanının IRI'si",
-    },
-    statements: {
-      en: 'Statements',
-      fr: 'Affirmations',
-      de: 'Erklärungen',
-      tr: "Açıklamalar",
-    },
-    viewRaw: {
-      en: 'View raw',
-      fr: "Voir l'original",
-      de: 'Ursprungliches Dokument sehen',
-      tr: 'Orijinal belgeyi görüntüle',
-    },
-    viewHtml: {
-      en: 'View as HTML document',
-      fr: 'Voir le HTML dérivé',
-      de: 'Abgeleitetes HTML sehen',
-      tr: "Türetilmiş HTML'yi görüntüle",
-    },
-  },
-  userLang  = navigator.language.split('-')[0].toLowerCase(),
-  userLangs = navigator.languages.map(l => l.split('-')[0].toLowerCase()),
-  // selectedLang = 'de';
-  // selectedLang = 'fr';
-  // selectedLang = `tr`;
-  selectedLang = l10nLang( l10nLangs);
-  // .find(lang => lang === userLang) ?? userLangs.find(uLang => l10nLangs.find(lLang => lLang === uLang)) ?? l10nLangs[0];
-
-  document.body.className = 'dataset-body';
-  document.body.innerHTML = `
-    <div class="dataset-container">
-      <div class="dataset-header">
-        <h1>${l10n.title[selectedLang]}</h1>
-        <p></p>
-      </div>
-
-      <!-- Prefixes Section -->
-      <div class="dataset-section">
-        <h2>${l10n.prefixes[selectedLang]} <span class="badge"></span></h2>
-        <table class="prefix-table">
-          <thead>
-            <tr><th>${l10n.prefix[selectedLang]}</th><th>${l10n.namespaceIri[selectedLang]}</th></tr>
-          </thead>
-          <tbody>
-          <!--
-            <tr>
-              <td>
-                <strong></strong> <span class="badge-vann"></span>
-              </td>
-              <td class="entity-iri"></td>
-            </tr>
-          -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Statements Section -->
-      <div class="dataset-section">
-        <h2>${l10n.statements[selectedLang]} <span class="badge"></span></h2>
-        <table class="entity-table">
-          <tbody>
-            <!--
-              <tr>
-                <td>
-                  <strong></strong><br/>
-                  <span class="entity-iri"></span>
-                </td>
-                <td></td>
-              </tr>
-            -->
-          </tbody>
-        </table>
-      </div>
-
-    </div>
-
-    <button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewRaw[selectedLang]}</button>
-  `;
-
-  let showingRaw = false;
-  document.getElementById('toggleRawBtn').addEventListener('click', () => {
-    showingRaw = !showingRaw;
-    if (showingRaw) {
-      document.body.innerHTML = `<pre style="white-space: pre-wrap; word-break: break-all; padding: 20px; font-family: monospace;">${rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre><button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewHtml[selectedLang]}</button>`;
-      document.getElementById('toggleRawBtn').addEventListener('click', () => location.reload());
-    }
-  });
-}
-
-
 /**
  * 
  * @param {{ontologyType: string, ?title: string, ?description: string, vann: {prefix: string, iri: string}, prefixes: Object.<string, string>, classes: {?label: string, iri: string, ?description: string}[], objectProperties: {?label: string, iri: string, ?description: string, domain: string[], range: string[]}[], datatypeProperties: {?label: string, iri: string, ?description: string, domain: string[], range: string[]}[]}} viewModel
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
  */
-function showOwlOntology(viewModel) {
-  emptyOwlOntologyPage();
+async function showOwlOntology(viewModel, translations, selectedLang) {
+  await loadTemplate('owl-ontology', translations, selectedLang);
   const 
   ui = {
-    title      : document.querySelector('.ontology-header > h1'),
-    description: document.querySelector('.ontology-header > p'),
+    title      : document.querySelector('.rdf-viewer .header > h1'),
+    description: document.querySelector('.rdf-viewer .header > p'),
     vann: {
       all:  document.querySelector('#vann'),
-      prefix: document.querySelector('.vann-prefix'),
-      iri   : document.querySelector('.vann-iri'),
+      prefix: document.querySelector('.rdf-viewer .vann-prefix'),
+      iri   : document.querySelector('.rdf-viewer .vann-iri'),
     },
     prefixes: {
-      badge    : document.querySelector('.ontology-section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(2) .prefix-table'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
     },
     classes: {
-      badge    : document.querySelector('.ontology-section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(3) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
     },
     objectProperties: {
-      badge    : document.querySelector('.ontology-section:nth-child(4) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(4) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
     },
     datatypeProperties: {
-      badge    : document.querySelector('.ontology-section:nth-child(5) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(5) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
     },
     datatypes: {
-      badge    : document.querySelector('.ontology-section:nth-child(6) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(6) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(6) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(6) .entity-table tbody'),
     },
   };
   ui.vann.all.classList.remove('hide');
@@ -580,7 +705,7 @@ function showOwlOntology(viewModel) {
             const 
             p = document.createElement('p'),
             title = document.createElement('em');
-            title.innerText = 'Domain: ';
+            title.innerText = `${translations.domain[selectedLang]}: `;
             p.append(title);
 
             for (const iri of def.domain) {
@@ -597,7 +722,7 @@ function showOwlOntology(viewModel) {
           if (def.range.length > 0) {
             const p = document.createElement('p');
             title = document.createElement('em');
-            title.innerText = 'Range: ';
+            title.innerText = `${translations.range[selectedLang]}: `;
             p.append(title);
 
             for (const iri of def.range) {
@@ -616,450 +741,38 @@ function showOwlOntology(viewModel) {
   );
 }
 
-function emptyOwlOntologyPage() {
-  // console.debug(`page init`);
-  const styleTag = document.createElement('style');
-  styleTag.textContent = `
-    hide {display: none;}
-    body.ontology-body {
-      --bg: #f8fafc;
-      --text: #0f172a;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --border-soft: #f1f5f9;
-      --heading: #1e293b;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-deep: #0369a1;
-      --accent-bg: #f0f9ff;
-      --accent-border: #bae6fd;
-      --th-bg: #f1f5f9;
-      --th-text: #475569;
-      --badge-bg: #e0f2fe;
-      --green-bg: #dcfce7;
-      --green-text: #15803d;
-      --btn-bg: #0f172a;
-      --btn-bg-hover: #334155;
-      --btn-text: #fff;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-      --btn-shadow: 0 4px 12px rgba(0,0,0,0.15);
-
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 40px 20px;
-      line-height: 1.6;
-    }
-
-    /* Dark mode */
-    @media (prefers-color-scheme: dark) {
-      body.ontology-body {
-        --bg: #0b1120;
-        --text: #e2e8f0;
-        --surface: #111a2e;
-        --border: #1e293b;
-        --border-soft: #1e293b;
-        --heading: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
-        --accent-deep: #7dd3fc;
-        --accent-bg: #0c2340;
-        --accent-border: #0c4a6e;
-        --th-bg: #1e293b;
-        --th-text: #cbd5e1;
-        --badge-bg: #082f49;
-        --green-bg: #052e16;
-        --green-text: #86efac;
-        --btn-bg: #e2e8f0;
-        --btn-bg-hover: #cbd5e1;
-        --btn-text: #0f172a;
-        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
-        --btn-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      }
-    }
-
-    .ontology-container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .ontology-header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .ontology-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      color: var(--accent);
-    }
-    .ontology-header p {
-      margin: 0 0 12px 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .vann-meta {
-      display: inline-flex;
-      gap: 16px;
-      background-color: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--accent-deep);
-    }
-    .ontology-section {
-      margin-bottom: 32px;
-    }
-    .ontology-section h2 {
-      font-size: 20px;
-      color: var(--heading);
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-    .prefix-table, .entity-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-    .prefix-table th, .prefix-table td,
-    .entity-table th, .entity-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .prefix-table th, .entity-table th {
-      background-color: var(--th-bg);
-      color: var(--th-text);
-      font-weight: 600;
-    }
-    .entity-iri {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      color: var(--accent-deep);
-      font-size: 13px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 9999px;
-      background-color: var(--badge-bg);
-      color: var(--accent-deep);
-      margin-left: 8px;
-    }
-    .badge-vann {
-      background-color: var(--green-bg);
-      color: var(--green-text);
-      margin-left: 6px;
-      padding: 1px 6px;
-      font-size: 10px;
-      text-transform: uppercase;
-      // &::after {content: 'VANN'}
-    }
-    .toggle-raw-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      box-shadow: var(--btn-shadow);
-    }
-    .toggle-raw-btn:hover {
-      background: var(--btn-bg-hover);
-    }  
-  `;
-
-  document.head.appendChild(styleTag);
-
-  const
-  /**
-   * The localisation languages for the HTML template. The first is the default.
-   */
-  l10nLangs = ['en', 'fr', 'de', 'tr'],
-
-  /** 
-   * Localised template strings.
-   * @see {@link https://www.emse.fr/~zimmermann/W3C/glossaire.html | Glossaire français-anglais pour les concepts de RDF 1.1} 
-   **/
-  l10n = {
-    preferredPrefix: {
-      en: 'Preferred prefix',
-      fr: 'Préfixe préférée',
-      de: 'Bevorzugtes Präfix',
-      tr: 'Tercih edilen ön ek',
-    },
-    preferredNamespace: {
-      en: 'Preferred namespace',
-      fr: 'Espace de nom préféré',
-      de: 'Bevorzugtes Namespace',
-      tr: 'Tercih edilen ad alanı',
-    },
-    declaredPrefixes: {
-      en: 'Prefixes',
-      fr: 'Préfixes',
-      de: 'Präfixe',
-      tr: 'Ön ekler',
-    },
-    prefix: {
-      en: 'Prefix',
-      fr: 'Préfixe',
-      de: 'Präfix',
-      tr: 'Ön ek',
-    },
-    namespaceIri: {
-      en: 'Namespace IRI',
-      fr: "IRI d'espace de noms",
-      de: 'IRI des Namespaces',
-      tr: "Ad alanının IRI'si",
-    },
-    classes: {
-      en: 'Classes',
-      fr: 'Classes',
-      de: 'Klassen',
-      tr: 'Sınıflar',
-    },
-    classNameIri: {
-      en: 'Class name / IRI',
-      fr: 'Nom de classe / IRI',
-      de: 'Klassenname / IRI',
-      tr: 'Sınıf ismi / IRI',
-    },
-    description: {
-      en: 'Description',
-      fr: 'Description',
-      de: 'Beschreibung',
-      tr: 'Açıklama',
-    },
-    objectProperties: {
-      en: 'Object properties',
-      fr: 'Propriétés - objets',
-      de: 'Objekt-Eigenschaften',
-      tr: 'Obje yüklemleri',
-    },
-    objectPropertyIri: {
-      en: 'Object property / IRI',
-      fr: 'Propriété - objet / IRI',
-      de: 'Objekt-Eigenschaft / IRI',
-      tr: 'Obje yüklemi / IRI',
-    },
-    datatypeProperties: {
-      en: 'Datatype properties',
-      fr: 'Propriétés - types de données',
-      de: 'Datenart-Eigenschaften',
-      tr: 'Veri türü yüklemleri',
-    },
-    datatypePropertyIri: {
-      en: 'Datatype property / IRI',
-      fr: 'Propriété - type de données / IRI',
-      de: 'Datenart-Eigenschaft / IRI',
-      tr: 'Veri türü yüklemi / IRI',
-    },
-    datatypes: {
-      en: 'Datatypes',
-      fr: 'Types de données',
-      de: 'Datenarte',
-      tr: 'Veri türleri',
-    },
-    datatypeIri: {
-      en: 'Datatype / IRI',
-      fr: 'Type de données / IRI',
-      de: 'Datenart / IRI',
-      tr: 'Veri türü / IRI',
-    },
-    viewRaw: {
-      en: 'View raw',
-      fr: "Voir l'original",
-      de: 'Ursprungliches Dokument sehen',
-      tr: 'Orijinal belgeyi görüntüle',
-    },
-    viewHtml: {
-      en: 'View as HTML document',
-      fr: 'Voir le HTML dérivé',
-      de: 'Abgeleitetes HTML sehen',
-      tr: "Türetilmiş HTML'yi görüntüle",
-    },
-  },
-  userLang  = navigator.language.split('-')[0].toLowerCase(),
-  userLangs = navigator.languages.map(l => l.split('-')[0].toLowerCase()),
-  // selectedLang = 'de';
-  // selectedLang = 'fr';
-  // selectedLang = `tr`;
-  selectedLang = l10nLangs.find(lang => lang === userLang) ?? userLangs.find(uLang => l10nLangs.find(lLang => lLang === uLang)) ?? l10nLangs[0];
-
-  document.body.className = 'ontology-body';
-  document.body.innerHTML = `
-    <div class="ontology-container">
-      <div class="ontology-header">
-        <h1></h1>
-        <p></p>
-        <div id='vann' class="vann-meta hide">
-          <span><strong>${l10n.preferredPrefix[selectedLang]}</strong>: <code class='vann-prefix'></code></span>
-          <span><strong>${l10n.preferredNamespace[selectedLang]}</strong>: <code class='vann-iri'></code></span>
-        </div>
-      </div>
-
-      <!-- Prefixes Section -->
-      <div class="ontology-section">
-        <h2>${l10n.declaredPrefixes[selectedLang]} <span class="badge"></span></h2>
-        <table class="prefix-table">
-          <thead>
-            <tr><th>${l10n.prefix[selectedLang]}</th><th>${l10n.namespaceIri[selectedLang]}</th></tr>
-          </thead>
-          <tbody>
-          <!--
-            <tr>
-              <td>
-                <strong></strong> <span class="badge-vann"></span>
-              </td>
-              <td class="entity-iri"></td>
-            </tr>
-          -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Classes Section -->
-      <div class="ontology-section">
-        <h2>${l10n.classes[selectedLang]} <span class="badge"></span></h2>
-        <table class="entity-table">
-          <thead>
-            <tr><th>${l10n.classNameIri[selectedLang]}</th><th>${l10n.description[selectedLang]}</th></tr>
-          </thead>
-          <tbody>
-            <!--
-              <tr>
-                <td>
-                  <strong></strong><br/>
-                  <span class="entity-iri"></span>
-                </td>
-                <td></td>
-              </tr>
-            -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Object Properties Section -->
-        <div class="ontology-section">
-          <h2>${l10n.objectProperties[selectedLang]} <span class="badge"></span></h2>
-          <table class="entity-table">
-            <thead>
-              <tr><th>${l10n.objectPropertyIri[selectedLang]}</th><th>${l10n.description[selectedLang]}</th></tr>
-            </thead>
-            <tbody>
-              <!--
-                <tr>
-                  <td>
-                    <strong></strong><br/>
-                    <span class="entity-iri"></span>
-                  </td>
-                  <td></td>
-                </tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-
-      <!-- Datatype Properties Section -->
-        <div class="ontology-section">
-          <h2>${l10n.datatypeProperties[selectedLang]} <span class="badge"></span></h2>
-          <table class="entity-table">
-            <thead>
-              <tr><th>${l10n.datatypePropertyIri[selectedLang]}</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <!--
-                <tr>
-                  <td>
-                    <strong></strong><br/>
-                    <span class="entity-iri"></span>
-                  </td>
-                  <td></td>
-                </tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-
-      <!-- Datatype Section -->
-        <div class="ontology-section">
-          <h2>${l10n.datatypes[selectedLang]} <span class="badge"></span></h2>
-          <table class="entity-table">
-            <thead>
-              <tr><th>${l10n.datatypeIri[selectedLang]}</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <!--
-                <tr>
-                  <td>
-                    <strong></strong><br/>
-                    <span class="entity-iri"></span>
-                  </td>
-                  <td></td>
-                </tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-    </div>
-
-    <button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewRaw[selectedLang]}</button>
-  `;
-
-  let showingRaw = false;
-  document.getElementById('toggleRawBtn').addEventListener('click', () => {
-    showingRaw = !showingRaw;
-    if (showingRaw) {
-      document.body.innerHTML = `<pre style="white-space: pre-wrap; word-break: break-all; padding: 20px; font-family: monospace;">${rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre><button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewHtml[selectedLang]}</button>`;
-      document.getElementById('toggleRawBtn').addEventListener('click', () => location.reload());
-    }
-  });
-}
-
-
 /**
  * 
  * @param {{ontologyType: string, ?title: string, ?description: string, vann: {prefix: string, iri: string}, prefixes: Object.<string, string>, classes: {?label: string, iri: string, ?description: string}[], predicates: {?label: string, iri: string, ?description: string, domain: string[], range: string[]}[], datatypes: {?label: string, iri: string, ?description: string}[]}} viewModel
+ * @param {Object.<string, Object.<string, string>>} translations 
+ * @param {string} selectedLang 
  */
-function showRdfsOntology(viewModel) {
-  emptyRdfsOntologyPage();
+async function showRdfsOntology(viewModel, translations, selectedLang) {
+  await loadTemplate('rdfs-ontology', translations, selectedLang);
   const 
   ui = {
-    title      : document.querySelector('.ontology-header > h1'),
-    description: document.querySelector('.ontology-header > p'),
+    title      : document.querySelector('.rdf-viewer .header > h1'),
+    description: document.querySelector('.rdf-viewer .header > p'),
     vann: {
-      all:  document.querySelector('#vann'),
+      all   : document.querySelector('#vann'),
       prefix: document.querySelector('.vann-prefix'),
       iri   : document.querySelector('.vann-iri'),
     },
     prefixes: {
-      badge    : document.querySelector('.ontology-section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(2) .prefix-table'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
     },
     classes: {
-      badge    : document.querySelector('.ontology-section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(3) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
     },
     predicates: {
-      badge    : document.querySelector('.ontology-section:nth-child(4) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(4) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
     },
     datatypes: {
-      badge    : document.querySelector('.ontology-section:nth-child(5) .badge'),
-      tableBody: document.querySelector('.ontology-section:nth-child(5) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
+      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
     },
   };
   ui.vann.all.classList.remove('hide');
@@ -1169,386 +882,6 @@ function showRdfsOntology(viewModel) {
       }
     }
   );
-}
-
-function emptyRdfsOntologyPage() {
-  // console.debug(`page init`);
-  const styleTag = document.createElement('style');
-  styleTag.textContent = `
-    hide {display: none;}
-    body.ontology-body {
-      --bg: #f8fafc;
-      --text: #0f172a;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --border-soft: #f1f5f9;
-      --heading: #1e293b;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-deep: #0369a1;
-      --accent-bg: #f0f9ff;
-      --accent-border: #bae6fd;
-      --th-bg: #f1f5f9;
-      --th-text: #475569;
-      --badge-bg: #e0f2fe;
-      --green-bg: #dcfce7;
-      --green-text: #15803d;
-      --btn-bg: #0f172a;
-      --btn-bg-hover: #334155;
-      --btn-text: #fff;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-      --btn-shadow: 0 4px 12px rgba(0,0,0,0.15);
-
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 40px 20px;
-      line-height: 1.6;
-    }
-
-    /* Dark mode */
-    @media (prefers-color-scheme: dark) {
-      body.ontology-body {
-        --bg: #0b1120;
-        --text: #e2e8f0;
-        --surface: #111a2e;
-        --border: #1e293b;
-        --border-soft: #1e293b;
-        --heading: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
-        --accent-deep: #7dd3fc;
-        --accent-bg: #0c2340;
-        --accent-border: #0c4a6e;
-        --th-bg: #1e293b;
-        --th-text: #cbd5e1;
-        --badge-bg: #082f49;
-        --green-bg: #052e16;
-        --green-text: #86efac;
-        --btn-bg: #e2e8f0;
-        --btn-bg-hover: #cbd5e1;
-        --btn-text: #0f172a;
-        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
-        --btn-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      }
-    }
-
-    .ontology-container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .ontology-header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .ontology-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      color: var(--accent);
-    }
-    .ontology-header p {
-      margin: 0 0 12px 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .vann-meta {
-      display: inline-flex;
-      gap: 16px;
-      background-color: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--accent-deep);
-    }
-    .ontology-section {
-      margin-bottom: 32px;
-    }
-    .ontology-section h2 {
-      font-size: 20px;
-      color: var(--heading);
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-    .prefix-table, .entity-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-    .prefix-table th, .prefix-table td,
-    .entity-table th, .entity-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .prefix-table th, .entity-table th {
-      background-color: var(--th-bg);
-      color: var(--th-text);
-      font-weight: 600;
-    }
-    .entity-iri {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      color: var(--accent-deep);
-      font-size: 13px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 9999px;
-      background-color: var(--badge-bg);
-      color: var(--accent-deep);
-      margin-left: 8px;
-    }
-    .badge-vann {
-      background-color: var(--green-bg);
-      color: var(--green-text);
-      margin-left: 6px;
-      padding: 1px 6px;
-      font-size: 10px;
-      text-transform: uppercase;
-      // &::after {content: 'VANN'}
-    }
-    .toggle-raw-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      box-shadow: var(--btn-shadow);
-    }
-    .toggle-raw-btn:hover {
-      background: var(--btn-bg-hover);
-    }  
-  `;
-
-  document.head.appendChild(styleTag);
-
-  const
-  /**
-   * The localisation languages for the HTML template. The first is the default.
-   */
-  l10nLangs = ['en', 'fr', 'de', 'tr'],
-
-  /** 
-   * Localised template strings.
-   * @see {@link https://www.emse.fr/~zimmermann/W3C/glossaire.html | Glossaire français-anglais pour les concepts de RDF 1.1} 
-   **/
-  l10n = {
-    preferredPrefix: {
-      en: 'Preferred prefix',
-      fr: 'Préfixe préférée',
-      de: 'Bevorzugtes Präfix',
-      tr: 'Tercih edilen ön ek',
-    },
-    preferredNamespace: {
-      en: 'Preferred namespace',
-      fr: 'Espace de nom préféré',
-      de: 'Bevorzugtes Namespace',
-      tr: 'Tercih edilen ad alanı',
-    },
-    declaredPrefixes: {
-      en: 'Prefixes',
-      fr: 'Préfixes',
-      de: 'Präfixe',
-      tr: 'Ön ekler',
-    },
-    prefix: {
-      en: 'Prefix',
-      fr: 'Préfixe',
-      de: 'Präfix',
-      tr: 'Ön ek',
-    },
-    namespaceIri: {
-      en: 'Namespace IRI',
-      fr: "IRI d'espace de noms",
-      de: 'IRI des Namespaces',
-      tr: "Ad alanının IRI'si",
-    },
-    classes: {
-      en: 'Classes',
-      fr: 'Classes',
-      de: 'Klassen',
-      tr: 'Sınıflar',
-    },
-    classNameIri: {
-      en: 'Class name / IRI',
-      fr: 'Nom de classe / IRI',
-      de: 'Klassenname / IRI',
-      tr: 'Sınıf ismi / IRI',
-    },
-    description: {
-      en: 'Description',
-      fr: 'Description',
-      de: 'Beschreibung',
-      tr: 'Açıklama',
-    },
-    predicates: {
-      en: 'Predicates / Properties',
-      fr: 'Prédicats / Propriétés',
-      de: 'Eigenschaften / Relationen',
-      tr: 'Yüklemler / Özellikler',
-    },
-    predicateIri: {
-      en: 'Predicate / IRI',
-      fr: 'Prédicat / IRI',
-      de: 'Eigenschaft / IRI',
-      tr: 'Veri türü',
-    },
-    datatypes: {
-      en: 'Datatypes',
-      fr: 'Types de données',
-      de: 'Datenarten',
-      tr: 'Veri türleri',
-    },
-    datatypeIri: {
-      en: 'Datatype / IRI',
-      fr: 'Type de données / IRI',
-      de: 'Datenart / IRI',
-      tr: 'Veri türü / IRI',
-    },
-    viewRaw: {
-      en: 'View raw',
-      fr: "Voir l'original",
-      de: 'Ursprungliches Dokument sehen',
-      tr: 'Orijinal belgeyi görüntüle',
-    },
-    viewHtml: {
-      en: 'View as HTML document',
-      fr: 'Voir le HTML dérivé',
-      de: 'Abgeleitetes HTML sehen',
-      tr: "Türetilmiş HTML'yi görüntüle",
-    },
-  },
-  userLang  = navigator.language.split('-')[0].toLowerCase(),
-  userLangs = navigator.languages.map(l => l.split('-')[0].toLowerCase()),
-  // selectedLang = 'de';
-  // selectedLang = 'fr';
-  // selectedLang = `tr`;
-  selectedLang = l10nLangs.find(lang => lang === userLang) ?? userLangs.find(uLang => l10nLangs.find(lLang => lLang === uLang)) ?? l10nLangs[0];
-
-  document.body.className = 'ontology-body';
-  document.body.innerHTML = `
-    <div class="ontology-container">
-      <div class="ontology-header">
-        <h1></h1>
-        <p></p>
-        <div id='vann' class="vann-meta hide">
-          <span><strong>${l10n.preferredPrefix[selectedLang]}</strong>: <code class='vann-prefix'></code></span>
-          <span><strong>${l10n.preferredNamespace[selectedLang]}</strong>: <code class='vann-iri'></code></span>
-        </div>
-      </div>
-
-      <!-- Prefixes Section -->
-      <div class="ontology-section">
-        <h2>${l10n.declaredPrefixes[selectedLang]} <span class="badge"></span></h2>
-        <table class="prefix-table">
-          <thead>
-            <tr><th>${l10n.prefix[selectedLang]}</th><th>${l10n.namespaceIri[selectedLang]}</th></tr>
-          </thead>
-          <tbody>
-          <!--
-            <tr>
-              <td>
-                <strong></strong> <span class="badge-vann"></span>
-              </td>
-              <td class="entity-iri"></td>
-            </tr>
-          -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Classes Section -->
-      <div class="ontology-section">
-        <h2>${l10n.classes[selectedLang]} <span class="badge"></span></h2>
-        <table class="entity-table">
-          <thead>
-            <tr><th>${l10n.classNameIri[selectedLang]}</th><th>${l10n.description[selectedLang]}</th></tr>
-          </thead>
-          <tbody>
-            <!--
-              <tr>
-                <td>
-                  <strong></strong><br/>
-                  <span class="entity-iri"></span>
-                </td>
-                <td></td>
-              </tr>
-            -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Predicates Section -->
-        <div class="ontology-section">
-          <h2>${l10n.predicates[selectedLang]} <span class="badge"></span></h2>
-          <table class="entity-table">
-            <thead>
-              <tr><th>${l10n.predicateIri[selectedLang]}</th><th>${l10n.description[selectedLang]}</th></tr>
-            </thead>
-            <tbody>
-              <!--
-                <tr>
-                  <td>
-                    <strong></strong><br/>
-                    <span class="entity-iri"></span>
-                  </td>
-                  <td></td>
-                </tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-
-      <!-- Datatypes Section -->
-        <div class="ontology-section">
-          <h2>${l10n.datatypes[selectedLang]} <span class="badge"></span></h2>
-          <table class="entity-table">
-            <thead>
-              <tr><th>${l10n.datatypeIri[selectedLang]}</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <!--
-                <tr>
-                  <td>
-                    <strong></strong><br/>
-                    <span class="entity-iri"></span>
-                  </td>
-                  <td></td>
-                </tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-    </div>
-
-    <button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewRaw[selectedLang]}</button>
-  `;
-
-  let showingRaw = false;
-  document.getElementById('toggleRawBtn').addEventListener('click', () => {
-    showingRaw = !showingRaw;
-    if (showingRaw) {
-      document.body.innerHTML = `<pre style="white-space: pre-wrap; word-break: break-all; padding: 20px; font-family: monospace;">${rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre><button class="toggle-raw-btn" id="toggleRawBtn">${l10n.viewHtml[selectedLang]}</button>`;
-      document.getElementById('toggleRawBtn').addEventListener('click', () => location.reload());
-    }
-  });
 }
 
 /**

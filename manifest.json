@@ -16,6 +16,22 @@
       "run_at": "document_idle"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": [ 
+        "assets/html-templates/style.css",
+        "assets/html-templates/api-description/body.html",
+        "assets/html-templates/rdfs-ontology/body.html",
+        "assets/html-templates/owl-ontology/body.html",
+        "assets/html-templates/dataset/body.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ]
+    }
+  ],
   "background"      : {
     "service_worker": "background.js",
     "type"          : "module"
@@ -26,5 +42,5 @@
     "48" : "/assets/images/icons/alpha/semantic-web-logo-48px-alpha.png",
     "128": "/assets/images/icons/alpha/semantic-web-logo-128px-alpha.png"
   },
-  "host_permissions"         : [ "https://vocab.qworum.net/*" ]
+  "host_permissions": [ "https://vocab.qworum.net/*" ]
 }

@@ -13,6 +13,7 @@ import {IRI, IRL, URN, irl, url, urn, iri} from '../pulled-in/IRI/3.1.6/mod.mjs'
 import { readRdfsOntology } from "./get-view-model/read-rdfs-ontology.mjs";
 import { readOwlOntology } from "./get-view-model/read-owl-ontology.mjs";
 import { readNonOntologyDataset } from './get-view-model/read-non-ontology-dataset.mjs';
+import { readQworumApiDecription } from "./get-view-model/read-qworum-api-decription.mjs";
 
 import {
   vannPreferredNamespacePrefix,
@@ -28,6 +29,10 @@ import {
   rdfsClass,
   rdfProperty,
   rdfsDatatype,
+  qrmswInterface,
+  qrmswClass,
+  qrmswFault,
+  qrmswRoleset,
 } from '../utils/rdf-constants.mjs';
 
 /**
@@ -57,29 +62,58 @@ async function getViewModel(args) {
   /**
    * @type {?{ontologyType: string, vann: {prefix: string, iri: string}, title: string, description: string}}
    */
-  meta = detectOntology(dataset) ?? { documentType: 'dataset' };
-  console.debug(`meta.documentType`, meta.documentType);
+  meta = (
+    isApiDescription(dataset)
+    ? {documentType: 'API description'}
+    : (
+      detectOntology(dataset) ?? { documentType: 'dataset' }
+    )
+  );
+  // console.debug(`meta.documentType`, meta.documentType);
 
-  // add vann prefix to declared prefixes
   if (meta.documentType === 'ontology') {
     prefixes[meta.vann.prefix] = meta.vann.iri;
     meta.prefixes              = prefixes;
   }
 
+  if (meta.documentType === 'API description') {
+    meta.prefixes = prefixes;
+  }
+
 
   const viewModel = (
-    meta.documentType === 'dataset'
-    ? await readNonOntologyDataset(dataset, prefixes)
+    meta.documentType === 'API description'
+    ? await readQworumApiDecription(dataset, meta)
     : (
-      meta.ontologyType === 'owl'
-      ? readOwlOntology(dataset, meta)
-      : readRdfsOntology(dataset, meta)
+      meta.documentType === 'dataset'
+      ? await readNonOntologyDataset(dataset, prefixes)
+      : (
+        meta.ontologyType === 'owl'
+        ? readOwlOntology(dataset, meta)
+        : readRdfsOntology(dataset, meta)
+      )
     )
   );
 
   // console.debug(`viewModel`,viewModel);
 
   return viewModel;
+}
+
+
+
+/**
+ * Does the dataset contain an API description?
+ * @param {Object} dataset
+ * @returns {boolean}
+ */
+function isApiDescription(dataset) {
+  const classesDs    = dataset.match(null, rdfType, qrmswInterface); if(classesDs.size > 0)    return true;
+  const faultsDs     = dataset.match(null, rdfType, qrmswFault);     if(faultsDs.size > 0)     return true;
+  const interfacesDs = dataset.match(null, rdfType, qrmswClass);     if(interfacesDs.size > 0) return true;
+  const rolesetsDs   = dataset.match(null, rdfType, qrmswRoleset);   if(rolesetsDs.size > 0)   return true;
+
+  return false;
 }
 
 /**
