@@ -5,31 +5,31 @@
   </div>
 
   <!-- Prefixes Section -->
-  <section>
+  <section id="prefixes">
     <h2>:prefixes <span class="badge"></span></h2>
     <table class="prefix-table">
       <thead>
         <tr><th>:prefix</th><th>:namespaceIri</th></tr>
       </thead>
       <tbody>
-      <!--
-        <tr>
-          <td>
-            <strong></strong> <span class="badge-vann"></span>
-          </td>
-          <td class="entity-iri"></td>
-        </tr>
-      -->
+        <template id="prefix-row">
+          <tr>
+            <td>
+              <strong></strong>
+            </td>
+            <td class="entity-iri"></td>
+          </tr>
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Statements Section -->
-  <section>
+  <section id="statements">
     <h2>:statements <span class="badge"></span></h2>
     <table class="entity-table">
       <tbody>
-        <!--
+        <template id="statement-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -37,7 +37,7 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>

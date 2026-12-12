@@ -301,20 +301,20 @@ async function showApiDescription(viewModel, translations, selectedLang) {
   const
   ui = {
     interfaces: {
-      badge: document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
-      pre  : document.querySelector('.rdf-viewer section:nth-child(2) pre'),
+      badge: document.querySelector('.rdf-viewer section#interfaces .badge'),
+      pre  : document.querySelector('.rdf-viewer section#interfaces pre'),
     },
     classes: {
-      badge: document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
-      pre  : document.querySelector('.rdf-viewer section:nth-child(3) pre'),
+      badge: document.querySelector('.rdf-viewer section#classes .badge'),
+      pre  : document.querySelector('.rdf-viewer section#classes pre'),
     },
     faults: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section#faults .badge'),
+      tableBody: document.querySelector('.rdf-viewer section#faults .entity-table tbody'),
     },
     rolesets: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
+      badge    : document.querySelector('.rdf-viewer section#rolesets .badge'),
+      tableBody: document.querySelector('.rdf-viewer section#rolesets .entity-table tbody'),
     },
   };
   ui.interfaces.badge.innerText = Object.entries(viewModel.interfaces).length;
@@ -477,12 +477,14 @@ async function showNonOntologyDataset(viewModel, translations, selectedLang) {
     // title      : document.querySelector('.rdf-viewer header > h1'),
     // description: document.querySelector('.rdf-viewer header > p'),
     prefixes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
+      badge      : document.querySelector('.rdf-viewer section#prefixes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#prefixes .prefix-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#prefix-row'),
     },
     statements: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#statements .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#statements .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#statement-row'),
     },
   };
   // ui.title.innerText                    = viewModel.title ?? 'An RDF Ontology';
@@ -493,22 +495,15 @@ async function showNonOntologyDataset(viewModel, translations, selectedLang) {
   // display prefixes
   for (const [prefix, anIri] of Object.entries(viewModel.prefixes)) {
     // console.debug(prefix, '→', iri);
-    // console.debug(ui.prefixes);
-    const entry = document.createElement('tr');
-    ui.prefixes.tableBody.append(entry);
-    entry.innerHTML = `
-      <td>
-        <strong></strong>
-      </td>
-      <td class="entity-iri"></td>
-    `;
     const 
+    entry = document.importNode(ui.prefixes.rowTemplate.content, true),
     ui2 = {
       prefix: entry.querySelector('strong'),
       iri   : entry.querySelector('.entity-iri'),
     };
     ui2.prefix.innerText = prefix;
-    ui2.iri.innerText    = anIri;
+    ui2.iri.innerText = anIri;
+    ui.prefixes.tableBody.append(entry);
   }
 
   // display statements
@@ -517,17 +512,13 @@ async function showNonOntologyDataset(viewModel, translations, selectedLang) {
     if ([`${qrmm}begin`, `${qrmm}end`].includes(statement.predicate.value))continue;
     // if(['Quad', 'Triple'].includes(statement.subject.termType))continue;
 
-    const entry = document.createElement('tr');
-    ui.statements.tableBody.append(entry);
-    entry.innerHTML = `
-      <td>
-        <strong></strong><br /><span></span>
-      </td>
-    `;
-    const statementUi = {
+    const 
+    entry = document.importNode(ui.statements.rowTemplate.content, true),
+    statementUi = {
       prose: entry.querySelector('strong'),
       rdf  : entry.querySelector('span'),
-    }
+    };
+    ui.statements.tableBody.append(entry);
 
     // ignore predicates used in the dictionary in the background.
     if (![`${qrmm}prose`, `${foaf}name`, `${schema}name`, `${schema}givenName`, `${rdfs}label`].includes(statement.predicate.value)) {
@@ -606,33 +597,38 @@ async function showOwlOntology(viewModel, translations, selectedLang) {
     title      : document.querySelector('.rdf-viewer .header > h1'),
     description: document.querySelector('.rdf-viewer .header > p'),
     vann: {
-      all:  document.querySelector('#vann'),
+      all   : document.querySelector('.rdf-viewer #vann'),
       prefix: document.querySelector('.rdf-viewer .vann-prefix'),
       iri   : document.querySelector('.rdf-viewer .vann-iri'),
     },
     prefixes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
+      badge      : document.querySelector('.rdf-viewer section#prefixes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#prefixes .prefix-table'),
+      rowTemplate: document.querySelector('.rdf-viewer template#prefix-row'),
     },
     classes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#classes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#classes .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#class-row'),
     },
     objectProperties: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#object-properties .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#object-properties .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#object-property-row'),
     },
     datatypeProperties: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#datatype-properties .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#datatype-properties .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#datatype-property-row'),
     },
     datatypes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(6) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(6) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#datatypes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#datatypes .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#datatype-row'),
     },
   };
   ui.vann.all.classList.remove('hide');
-  ui.title.innerText                    = viewModel.title ?? 'An RDF Ontology';
+  ui.title.innerText                    = viewModel.title ?? 'An RDF Ontology'; // TODO i18n/l10n
   ui.description.innerText              = viewModel.description ?? '';
   ui.vann.prefix.innerText              = viewModel.vann.prefix;
   ui.vann.iri.innerText                 = viewModel.vann.iri;
@@ -647,68 +643,61 @@ async function showOwlOntology(viewModel, translations, selectedLang) {
   // display prefixes
   for (const [prefix, anIri] of Object.entries(viewModel.prefixes)) {
     // console.debug(prefix, '→', iri);
-    // console.debug(ui.prefixes);
-    const entry = document.createElement('tr');
-    ui.prefixes.tableBody.append(entry);
-    entry.innerHTML = `
-      <td>
-        <strong></strong>
-      </td>
-      <td class="entity-iri"></td>
-    `;
     const 
+    entry = document.importNode(ui.prefixes.rowTemplate.content, true),
     ui2 = {
       prefix: entry.querySelector('strong'),
       iri   : entry.querySelector('.entity-iri'),
     };
     ui2.prefix.innerText = prefix;
     ui2.iri.innerText = anIri;
+    ui.prefixes.tableBody.append(entry);
   }
-
 
   // display classes, predicates and datatypes
   const uis = [ui.classes, ui.objectProperties, ui.datatypeProperties, ui.datatypes];
-  [viewModel.classes, viewModel.objectProperties, viewModel.datatypeProperties, viewModel.datatypes].forEach(
-    definitions => {
-      const currentUi = uis.shift();
-      for (const def of definitions) {
-        const entry = document.createElement('tr');
-        currentUi.tableBody.append(entry);
-        entry.innerHTML = `
-          <td>
-            <strong></strong><br/>
-            <span class="entity-iri"></span>
-          </td>
-          <td></td>
-        `;
+  [
+    [ui.classes,            viewModel.classes],
+    [ui.objectProperties,   viewModel.objectProperties],
+    [ui.datatypeProperties, viewModel.datatypeProperties],
+    [ui.datatypes,          viewModel.datatypes],
+  ].forEach(
+    e => {
+      const 
+      {tableBody, rowTemplate} = e[0],
+      entities                 = e[1];
+
+      for (const entity of entities) {
         const 
+        entry = document.importNode(rowTemplate.content, true),
         ui2 = {
           label      : entry.querySelector('strong'),
           iri        : entry.querySelector('.entity-iri'),
           description: entry.querySelector('td:nth-child(2)')
         };
-        ui2.iri.innerText = prefixedIri(def.iri, viewModel.prefixes);
-        if(def.label)ui2.label.innerText = def.label;
+        tableBody.append(entry);
+        ui2.iri.innerText = prefixedIri(entity.iri, viewModel.prefixes);
+        if(entity.label)ui2.label.innerText = entity.label;
 
-        if (def.description) {
+        if (entity.description) {
           const descrP = document.createElement('p');
-          descrP.innerText = def.description;
+          descrP.innerText = entity.description;
           ui2.description.append(descrP);
         }
 
         // predicate?
-        if (def.domain && (def.domain.length > 0 || def.range.length > 0)) {
+        if (entity.domain && (entity.domain.length > 0 || entity.range.length > 0)) {
           // ui2.description.append(document.createElement('br'));
 
           // display domains
-          if (def.domain.length > 0) {
+          if (entity.domain.length > 0) {
             const 
             p = document.createElement('p'),
             title = document.createElement('em');
             title.innerText = `${translations.domain[selectedLang]}: `;
             p.append(title);
 
-            for (const iri of def.domain) {
+            for (const iri of entity.domain) {
               const iriSpan = document.createElement('span');
               iriSpan.classList.add('entity-iri');
               iriSpan.innerText = prefixedIri(iri, viewModel.prefixes);
@@ -719,13 +708,13 @@ async function showOwlOntology(viewModel, translations, selectedLang) {
           }
 
           // display ranges
-          if (def.range.length > 0) {
+          if (entity.range.length > 0) {
             const p = document.createElement('p');
             title = document.createElement('em');
             title.innerText = `${translations.range[selectedLang]}: `;
             p.append(title);
 
-            for (const iri of def.range) {
+            for (const iri of entity.range) {
               const iriSpan = document.createElement('span');
               iriSpan.classList.add('entity-iri');
               iriSpan.innerText = prefixedIri(iri, viewModel.prefixes);
@@ -754,29 +743,33 @@ async function showRdfsOntology(viewModel, translations, selectedLang) {
     title      : document.querySelector('.rdf-viewer .header > h1'),
     description: document.querySelector('.rdf-viewer .header > p'),
     vann: {
-      all   : document.querySelector('#vann'),
-      prefix: document.querySelector('.vann-prefix'),
-      iri   : document.querySelector('.vann-iri'),
+      all   : document.querySelector('.rdf-viewer #vann'),
+      prefix: document.querySelector('.rdf-viewer .vann-prefix'),
+      iri   : document.querySelector('.rdf-viewer .vann-iri'),
     },
     prefixes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(2) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(2) .prefix-table'),
+      badge      : document.querySelector('.rdf-viewer section#prefixes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#prefixes .prefix-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#prefix-row'),
     },
     classes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(3) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(3) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#classes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#classes .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#class-row'),
     },
     predicates: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(4) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(4) .entity-table tbody'),
+      badge      : document.querySelector('.rdf-viewer section#predicates .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#predicates .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#predicate-row'),
     },
     datatypes: {
-      badge    : document.querySelector('.rdf-viewer section:nth-child(5) .badge'),
-      tableBody: document.querySelector('.rdf-viewer section:nth-child(5) .entity-table tbody'),
-    },
+      badge      : document.querySelector('.rdf-viewer section#datatypes .badge'),
+      tableBody  : document.querySelector('.rdf-viewer section#datatypes .entity-table tbody'),
+      rowTemplate: document.querySelector('.rdf-viewer template#datatype-row'),
+    }
   };
   ui.vann.all.classList.remove('hide');
-  ui.title.innerText            = viewModel.title ?? 'An RDF Ontology';
+  ui.title.innerText            = viewModel.title ?? 'An RDF Ontology'; // TODO i18n/l10n
   ui.description.innerText      = viewModel.description ?? '';
   ui.vann.prefix.innerText      = viewModel.vann.prefix;
   ui.vann.iri.innerText         = viewModel.vann.iri;
@@ -790,68 +783,59 @@ async function showRdfsOntology(viewModel, translations, selectedLang) {
   // display prefixes
   for (const [prefix, anIri] of Object.entries(viewModel.prefixes)) {
     // console.debug(prefix, '→', iri);
-    // console.debug(ui.prefixes);
-    const entry = document.createElement('tr');
-    ui.prefixes.tableBody.append(entry);
-    entry.innerHTML = `
-      <td>
-        <strong></strong>
-      </td>
-      <td class="entity-iri"></td>
-    `;
     const 
+    entry = document.importNode(ui.prefixes.rowTemplate.content, true),
     ui2 = {
       prefix: entry.querySelector('strong'),
       iri   : entry.querySelector('.entity-iri'),
     };
     ui2.prefix.innerText = prefix;
     ui2.iri.innerText = anIri;
+    ui.prefixes.tableBody.append(entry);
   }
 
-
   // display classes, predicates and datatypes
-  const uis = [ui.classes, ui.predicates, ui.datatypes];
-  [viewModel.classes, viewModel.predicates, viewModel.datatypes].forEach(
-    definitions => {
-      const currentUi = uis.shift();
-      for (const def of definitions) {
-        const entry = document.createElement('tr');
-        currentUi.tableBody.append(entry);
-        entry.innerHTML = `
-          <td>
-            <strong></strong><br/>
-            <span class="entity-iri"></span>
-          </td>
-          <td></td>
-        `;
+  [
+    [ui.classes,    viewModel.classes], 
+    [ui.predicates, viewModel.predicates], 
+    [ui.datatypes,  viewModel.datatypes],
+  ].forEach(
+    e => {
+      const 
+      {tableBody, rowTemplate} = e[0],
+      entities                 = e[1];
+
+      for (const entity of entities) {
         const 
+        entry = document.importNode(rowTemplate.content, true),
         ui2 = {
           label      : entry.querySelector('strong'),
           iri        : entry.querySelector('.entity-iri'),
           description: entry.querySelector('td:nth-child(2)')
         };
-        ui2.iri.innerText = prefixedIri(def.iri, viewModel.prefixes);
-        if(def.label)ui2.label.innerText = def.label;
+        tableBody.append(entry);
+        ui2.iri.innerText = prefixedIri(entity.iri, viewModel.prefixes);
+        if(entity.label)ui2.label.innerText = entity.label;
 
-        if (def.description) {
+        if (entity.description) {
           const descrP = document.createElement('p');
-          descrP.innerText = def.description;
+          descrP.innerText = entity.description;
           ui2.description.append(descrP);
         }
 
         // predicate?
-        if (def.domain && (def.domain.length > 0 || def.range.length > 0)) {
+        if (entity.domain && (entity.domain.length > 0 || entity.range.length > 0)) {
           // ui2.description.append(document.createElement('br'));
 
           // display domains
-          if (def.domain.length > 0) {
+          if (entity.domain.length > 0) {
             const 
             p = document.createElement('p'),
             title = document.createElement('em');
-            title.innerText = 'Domain: ';
+            title.innerText = `${translations.domain[selectedLang]}: `;
             p.append(title);
 
-            for (const iri of def.domain) {
+            for (const iri of entity.domain) {
               const iriSpan = document.createElement('span');
               iriSpan.classList.add('entity-iri');
               iriSpan.innerText = prefixedIri(iri, viewModel.prefixes);
@@ -862,13 +846,13 @@ async function showRdfsOntology(viewModel, translations, selectedLang) {
           }
 
           // display ranges
-          if (def.range.length > 0) {
+          if (entity.range.length > 0) {
             const p = document.createElement('p');
             title = document.createElement('em');
-            title.innerText = 'Range: ';
+            title.innerText = `${translations.range[selectedLang]}: `;
             p.append(title);
 
-            for (const iri of def.range) {
+            for (const iri of entity.range) {
               const iriSpan = document.createElement('span');
               iriSpan.classList.add('entity-iri');
               iriSpan.innerText = prefixedIri(iri, viewModel.prefixes);

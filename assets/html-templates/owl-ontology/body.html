@@ -9,34 +9,34 @@
   </div>
 
   <!-- Prefixes Section -->
-  <section>
+  <section id="prefixes">
     <h2>:declaredPrefixes <span class="badge"></span></h2>
     <table class="prefix-table">
       <thead>
         <tr><th>:prefix</th><th>:namespaceIri</th></tr>
       </thead>
       <tbody>
-      <!--
-        <tr>
-          <td>
-            <strong></strong> <span class="badge-vann"></span>
-          </td>
-          <td class="entity-iri"></td>
-        </tr>
-      -->
+        <template id="prefix-row">
+          <tr>
+            <td>
+              <strong></strong>
+            </td>
+            <td class="entity-iri"></td>
+          </tr>
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Classes Section -->
-  <section>
+  <section id="classes">
     <h2>:classes <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:classNameIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="class-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -44,20 +44,20 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Object Properties Section -->
-  <section>
+  <section id="object-properties">
     <h2>:objectProperties <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:objectPropertyIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="object-property-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -65,20 +65,20 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Datatype Properties Section -->
-  <section>
+  <section id="datatype-properties">
     <h2>:datatypeProperties <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:datatypePropertyIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="datatype-property-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -86,20 +86,20 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Datatype Section -->
-  <section>
+  <section id="datatypes">
     <h2>:datatypes <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:datatypeIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="datatype-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -107,7 +107,7 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>

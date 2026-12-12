@@ -1,9 +1,9 @@
-// COPY OF read-rdfs-ontology.mjs
-
 import { 
   t, selectUserLiteral,
   schema,
 } from "../../utils/rdf-utils.mjs";
+
+import { isEmptyString } from "../../utils/js-utils.mjs";
 
 import {
   rdfType,
@@ -58,6 +58,8 @@ import {
   qrmsw_comment,
 } from '../../utils/rdf-constants.mjs'
 
+import { irl, IRL } from "../../pulled-in/IRI/3.1.6/mod.mjs";
+
 // TODO 
 /**
  * Returns a view model of the Qworum API descriptions.
@@ -70,6 +72,9 @@ import {
 function readQworumApiDecription(dataset, meta) {
   // console.debug(`Qworum API description`);
   const
+  /** Location of the current browser tab. */
+  documentIrl = irl`${document.location.href}`,
+
   /** 
    * @type {Object} RDF dataset compliant with the rdf.js.org specification.
    * @see {@link https://rdf.js.org/dataset-spec/#dataset-interface | Dataset interface} 
@@ -85,63 +90,96 @@ function readQworumApiDecription(dataset, meta) {
   viewModel.faults     = [];
   viewModel.rolesets   = [];
 
-  viewModel.interfaces.push({
-    id: 'https://site.example/interfaces/application.ttl#v1.0.0',
-    label: {en: 'Application interface'},
-    extends: [],
-    properties: [],
-    methods: [
-      { path: 'main/', label: { en: 'Main method' }, parameters: [], returns: null, raises: [] }
-    ]
+  [
+    [interfacesDs, viewModel.interfaces],
+    [classesDs,    viewModel.classes],
+    [faultsDs,     viewModel.faults],
+    [rolesetsDs,   viewModel.rolesets],
+  ].forEach(entityTypePair => {
+    const [entityTypeDs, entityTypeViewModel] = entityTypePair;
+
+    
+    for (const quad of entityTypeDs) {
+      const 
+      entityIrl       = irl`${quad.subject.value}`,
+      entityViewModel = {id: entityIrl ? `${entityIrl}` : null};
+      
+      if (isDefinitionLocation(documentIrl, entityIrl)) {
+        
+      }
+
+      if (quad.object.equals(qrmswInterface)) {
+        viewModelFor
+      } else if (quad.object.equals(qrmswClass)) {
+        
+      } else if (quad.object.equals(qrmswFault)) {
+        
+      } else { // roleset
+        
+      }
+    }
+
   });
 
-  viewModel.interfaces.push({
-    id: 'https://site.example/interfaces/email-client.ttl#v1.0.0',
-    extends: ['https://site.example/interfaces/application.ttl#v1.0.0'],
-    label: {en: 'Email client interface'},
-    properties: [
-      {name: 'contacts', type: 'https://site.example/interfaces.ttl#Contacts-1.0.0'},
-      {name: 'rdf', shape: 'https://site.example/shape.ttl'},
-      {name: 'json', schema: 'https://site.example/schema.json'}
-    ],
-    methods: [
-      {
-        label: {en: 'Main method'}, 
-        path: 'main/',
-        parameters: [
-          {name: 'rdf', shape: 'https://site.example/shape.ttl'},
-          {name: 'json', schema: 'https://site.example/schema.json'}
-        ],
-        returns: {shape: 'https://site.example/shape.ttl'},
-        raises: ['https://site.example/faults.ttl#fault']
-      }
-    ]
-  });
 
-  viewModel.classes.push({
-    id: 'https://site.example/classes/class.ttl#v1.0.0',
-    implements: ['https://site.example/interfaces/email-client.ttl#v1.0.0'],
-    label: {en: 'Application'},
-    version: '1.0.0',
-    basePath: ['/v:version', '/:language/v:version'],
-    properties: [
-      {name: 'contacts', type: 'https://site.example/classes.ttl#Contacts-1.0.0'},
-      {name: 'rdf', shape: 'https://site.example/shape.ttl'},
-      {name: 'json', schema: 'https://site.example/schema.json'}
-    ],
-    methods: [
-      {
-        label: {en: 'Main method'}, 
-        path: 'main/',
-        parameters: [
-          {name: 'rdf', shape: 'https://site.example/shape.ttl'},
-          {name: 'json', schema: 'https://site.example/schema.json'}
-        ],
-        returns: {shape: 'https://site.example/shape.ttl'},
-        raises: ['https://site.example/faults.ttl#fault']
-      }
-    ]
-  });
+  // BUG replace this 
+  // viewModel.interfaces.push({
+  //   id: 'https://site.example/interfaces/application.ttl#v1.0.0',
+  //   label: {en: 'Application interface'},
+  //   extends: [],
+  //   properties: [],
+  //   methods: [
+  //     { path: 'main/', label: { en: 'Main method' }, parameters: [], returns: null, raises: [] }
+  //   ]
+  // });
+
+  // viewModel.interfaces.push({
+  //   id: 'https://site.example/interfaces/email-client.ttl#v1.0.0',
+  //   extends: ['https://site.example/interfaces/application.ttl#v1.0.0'],
+  //   label: {en: 'Email client interface'},
+  //   properties: [
+  //     {name: 'contacts', type: 'https://site.example/interfaces.ttl#Contacts-1.0.0'},
+  //     {name: 'rdf', shape: 'https://site.example/shape.ttl'},
+  //     {name: 'json', schema: 'https://site.example/schema.json'}
+  //   ],
+  //   methods: [
+  //     {
+  //       label: {en: 'Main method'}, 
+  //       path: 'main/',
+  //       parameters: [
+  //         {name: 'rdf', shape: 'https://site.example/shape.ttl'},
+  //         {name: 'json', schema: 'https://site.example/schema.json'}
+  //       ],
+  //       returns: {shape: 'https://site.example/shape.ttl'},
+  //       raises: ['https://site.example/faults.ttl#fault']
+  //     }
+  //   ]
+  // });
+
+  // viewModel.classes.push({
+  //   id: 'https://site.example/classes/class.ttl#v1.0.0',
+  //   implements: ['https://site.example/interfaces/email-client.ttl#v1.0.0'],
+  //   label: {en: 'Application'},
+  //   version: '1.0.0',
+  //   basePath: ['/v:version', '/:language/v:version'],
+  //   properties: [
+  //     {name: 'contacts', type: 'https://site.example/classes.ttl#Contacts-1.0.0'},
+  //     {name: 'rdf', shape: 'https://site.example/shape.ttl'},
+  //     {name: 'json', schema: 'https://site.example/schema.json'}
+  //   ],
+  //   methods: [
+  //     {
+  //       label: {en: 'Main method'}, 
+  //       path: 'main/',
+  //       parameters: [
+  //         {name: 'rdf', shape: 'https://site.example/shape.ttl'},
+  //         {name: 'json', schema: 'https://site.example/schema.json'}
+  //       ],
+  //       returns: {shape: 'https://site.example/shape.ttl'},
+  //       raises: ['https://site.example/faults.ttl#fault']
+  //     }
+  //   ]
+  // });
 
   // const viewModelFields = [viewModel.interfaces, viewModel.classes, viewModel.faults, viewModel.rolesets];
 
@@ -187,6 +225,27 @@ function readQworumApiDecription(dataset, meta) {
   // }
 
   return viewModel;
+}
+
+/**
+ * Checks whether a named node is defined in the given RDF document.
+ * If this returns `false`, then the document does not contain the node's full definition,
+ * but only a link to the node's definition.
+ * For example, `/.well-known/qworum.ttl` is allowed to contain only a link to the actual definition.value.
+ * @param {?IRL} documentIrl normally always an IRL
+ * @param {?IRL} entityIrl 
+ * @returns {boolean}
+ * @see {@link https://rdf.js.org/data-model-spec/#namednode-interface | NamedNode interface}
+ */
+function isDefinitionLocation(documentIrl, entityIrl) {
+  return (
+    [documentIrl, entityIrl].every(e => e instanceof IRL) &&
+    entityIrl.origin === documentIrl.origin &&
+    (
+      entityIrl.pathname === documentIrl.pathname &&
+      !isEmptyString(entityIrl.hash.substring(1))
+    )
+  );
 }
 
 export {readQworumApiDecription};

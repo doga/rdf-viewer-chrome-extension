@@ -9,34 +9,34 @@
   </div>
 
   <!-- Prefixes Section -->
-  <section>
+  <section id="prefixes">
     <h2>:declaredPrefixes <span class="badge"></span></h2>
     <table class="prefix-table">
       <thead>
         <tr><th>:prefix</th><th>:namespaceIri</th></tr>
       </thead>
       <tbody>
-      <!--
-        <tr>
-          <td>
-            <strong></strong> <span class="badge-vann"></span>
-          </td>
-          <td class="entity-iri"></td>
-        </tr>
-      -->
+        <template id="prefix-row">
+          <tr>
+            <td>
+              <strong></strong>
+            </td>
+            <td class="entity-iri"></td>
+          </tr>
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Classes Section -->
-  <section>
+  <section id="classes">
     <h2>:classes <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:classNameIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="class-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -44,41 +44,41 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>
 
   <!-- Predicates Section -->
-    <section>
-      <h2>:predicates <span class="badge"></span></h2>
-      <table class="entity-table">
-        <thead>
-          <tr><th>:predicateIri</th><th>:description</th></tr>
-        </thead>
-        <tbody>
-          <!--
-            <tr>
-              <td>
-                <strong></strong><br/>
-                <span class="entity-iri"></span>
-              </td>
-              <td></td>
-            </tr>
-          -->
-        </tbody>
-      </table>
-    </section>
+  <section id="predicates">
+    <h2>:predicates <span class="badge"></span></h2>
+    <table class="entity-table">
+      <thead>
+        <tr><th>:predicateIri</th><th>:description</th></tr>
+      </thead>
+      <tbody>
+        <template id="predicate-row">
+          <tr>
+            <td>
+              <strong></strong><br/>
+              <span class="entity-iri"></span>
+            </td>
+            <td></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </section>
 
   <!-- Datatypes Section -->
-  <section>
+  <section id="datatypes">
     <h2>:datatypes <span class="badge"></span></h2>
     <table class="entity-table">
       <thead>
         <tr><th>:datatypeIri</th><th>:description</th></tr>
       </thead>
       <tbody>
-        <!--
+        <template id="datatype-row">
           <tr>
             <td>
               <strong></strong><br/>
@@ -86,7 +86,7 @@
             </td>
             <td></td>
           </tr>
-        -->
+        </template>
       </tbody>
     </table>
   </section>

@@ -108,12 +108,12 @@ async function getViewModel(args) {
  * @returns {boolean}
  */
 function isApiDescription(dataset) {
-  const classesDs    = dataset.match(null, rdfType, qrmswInterface); if(classesDs.size > 0)    return true;
-  const faultsDs     = dataset.match(null, rdfType, qrmswFault);     if(faultsDs.size > 0)     return true;
-  const interfacesDs = dataset.match(null, rdfType, qrmswClass);     if(interfacesDs.size > 0) return true;
-  const rolesetsDs   = dataset.match(null, rdfType, qrmswRoleset);   if(rolesetsDs.size > 0)   return true;
-
-  return false;
+  return (
+    dataset.some(q => q.predicate.equals(rdfType) && q.object.equals(qrmswClass)) ||
+    dataset.some(q => q.predicate.equals(rdfType) && q.object.equals(qrmswFault)) ||
+    dataset.some(q => q.predicate.equals(rdfType) && q.object.equals(qrmswRoleset)) ||
+    dataset.some(q => q.predicate.equals(rdfType) && q.object.equals(qrmswInterface)) 
+  );
 }
 
 /**
